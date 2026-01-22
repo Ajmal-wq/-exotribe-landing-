@@ -1,0 +1,174 @@
+:root {
+    --bg: #050507;
+    --fg: #f5f5f7;
+    --muted: #9a9aa1;
+    --accent: #ffffff;
+    --warning: #b5b5b5;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+html, body {
+    width: 100%; 
+    height: 100vh;
+    font-family: "Inter", system-ui, sans-serif;
+    background: radial-gradient(circle at top, #0c0c12, var(--bg) 60%);
+    color: var(--fg);
+    overflow: hidden;
+    position: relative;
+}
+
+/* STARS - z-index 1 (behind everything) */
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.stars-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* GLITCH LOGO */
+#glitchLogo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(300px, 50vw, 600px);
+    height: auto;
+    max-height: 70vh;
+    object-fit: contain;
+    opacity: 1;
+    z-index: 10;
+    transition: opacity 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    mix-blend-mode: screen;
+    will-change: opacity;
+    backface-visibility: hidden;
+}
+
+.entry-wrapper {
+    width: 100%; 
+    height: 100vh;
+    display: grid; 
+    grid-template-rows: 1fr auto auto;
+    padding: 4rem 1.5rem 3rem;
+    position: relative;
+    z-index: 5;
+    transition: opacity 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.entry-wrapper.fade-out { opacity: 0; }
+
+.hero { 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    height: 100%;
+    pointer-events: none;
+}
+
+.dissolve {
+    transition: all 0.6s cubic-bezier(0.25,0.46,0.45,0.94);
+    opacity: 0;
+}
+.dissolve.show { opacity: 1; }
+
+.warning {
+    max-width: 720px; 
+    margin: 2.5rem auto 2rem;
+    padding-top: 1.5rem; 
+    border-top: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+}
+.warning strong {
+    display: block; 
+    font-size: 0.75rem;
+    letter-spacing: 0.2em; 
+    color: var(--warning);
+    margin-bottom: 0.5rem;
+}
+.warning p { 
+    font-size: 0.95rem; 
+    line-height: 1.6; 
+    color: var(--muted); 
+}
+
+.enter { 
+    display: flex; 
+    justify-content: center; 
+    margin-top: 1rem; 
+}
+.enter button {
+    background: transparent; 
+    color: var(--accent);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 0.9rem 2.5rem; 
+    font-size: 0.85rem;
+    letter-spacing: 0.3em; 
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.35s ease;
+}
+.enter button:hover {
+    background: #ffffff; 
+    color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+}
+
+.home-page {
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100vh; 
+    opacity: 0; 
+    visibility: hidden;
+    transition: all 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+    background: radial-gradient(circle at top, #0c0c12, var(--bg) 60%);
+    padding: 4rem 2rem;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.home-page.fade-in { 
+    opacity: 1; 
+    visibility: visible; 
+}
+.home-content { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    text-align: center; 
+    color: var(--fg); 
+}
+.home-content h1 { 
+    font-size: clamp(3rem, 8vw, 6rem); 
+    margin-bottom: 2rem; 
+    letter-spacing: 0.1em; 
+    font-weight: 300;
+}
+.home-content p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    #glitchLogo { width: 280px; }
+    .entry-wrapper { padding: 2rem 1rem 2rem; }
+}
